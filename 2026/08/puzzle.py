@@ -13,15 +13,15 @@ for line in data:
 
 print(seed, start, length)
 
+# Part 1
 def gen_password(seed, start, length):
-    # Krok k: bierzemy wycinek długości k od indeksu k-1, odwracamy i dopisujemy na koniec
     current = seed
     k = 1
     while len(current) < start + length:
         chunk = current[k - 1:2 * k - 1]
         current += chunk[::-1]
         k += 1
-    # start liczymy od 1, więc indeks w Pythonie to start - 1
+
     return current[start - 1:start - 1 + length]
 
 print(gen_password(seed, start, length))
